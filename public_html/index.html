@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Build Maps | DIYRE</title>
+  <meta name="description" content="Interactive build maps for DIYRE kits: find every part's place on the PCB, step by step.">
+  <link rel="icon" href="/favicon.ico">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #3AA3DC;
+      --ink: #1a1a1a;
+      --muted: #666;
+      --line: #D8D8D8;
+      --tint: #F7F7F7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Open Sans', Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.5;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+    }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header .wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+    header img { width: 72px; height: auto; display: block; }
+    header a.home { color: var(--muted); font-size: .9em; text-decoration: none; margin-left: auto; }
+    header a.home:hover { color: var(--blue); }
+    h1 { font-size: 1.7em; margin: 40px 0 6px; }
+    .intro { color: var(--muted); margin: 0 0 32px; max-width: 60ch; }
+    h2 {
+      font-size: .8em;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin: 32px 0 12px;
+    }
+    ul.links { margin: 0; padding-left: 1.4em; }
+    ul.links li { margin: 4px 0; }
+    ul.links a { color: var(--blue); }
+    footer {
+      margin-top: 56px;
+      border-top: 1px solid var(--line);
+      padding: 20px 0 40px;
+      color: var(--muted);
+      font-size: .9em;
+    }
+    footer a { color: var(--blue); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="https://www.diyrecordingequipment.com/"><img src="/styles/img/logo.png" alt="DIYRE"></a>
+      <a class="home" href="https://manuals.diy.re/">Assembly manuals</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Interactive Build Maps</h1>
+    <p class="intro">Find where every part goes on the PCB. Pick a kit, then step through the build bag by bag, or click any part to see where it belongs.</p>
+
+    <h2>Build maps</h2>
+    <ul class="links">
+      <li><a href="/73p2/">73P v1.1</a></li>
+      <li><a href="/73p/">73P v1.0</a></li>
+      <li><a href="/cp5/">CP5</a></li>
+      <li><a href="/cp/">Colour Palette mkII</a></li>
+      <li><a href="/duo/">Colour Duo: drawer PCB</a></li>
+      <li><a href="/duo-io/">Colour Duo: IO board</a></li>
+      <li><a href="/eqp5/">EQP5</a></li>
+      <li><a href="/gbus/">G Bus</a></li>
+      <li><a href="/ola5/">OLA5</a></li>
+    </ul>
+
+    <h2>Tools</h2>
+    <ul class="links">
+      <li><a href="/res-calc/">Resistor Calculator</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Build maps work best in a desktop browser. For full instructions, see the <a href="https://manuals.diy.re/">assembly manuals</a>. Questions? <a href="https://manuals.diy.re/docs/contact/">Contact support</a>.
+    </div>
+  </footer>
+</body>
+</html>
