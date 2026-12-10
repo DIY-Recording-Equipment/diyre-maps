@@ -1,0 +1,45 @@
+name: Deploy to Cloudflare Pages
+
+# Every branch deploys. `main` is the Pages production branch; any other branch
+# becomes a preview at https://<branch>.diyre-maps.pages.dev.
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch: {}
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PAGES_PROJECT: diyre-maps
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # No build step: public_html/ is already the served site, plain
+      # HTML/JS/CSS committed as-is.
+
+      - name: Create the Pages project if it doesn't exist
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create ${{ env.PAGES_PROJECT }} --production-branch=main
+        continue-on-error: true
+
+      # Only changed files are uploaded.
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy public_html --project-name=${{ env.PAGES_PROJECT }} --branch=${{ github.ref_name }}
